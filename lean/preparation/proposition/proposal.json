@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$a(2N+2)>a(2N)$ for $N\\geq2$",
+      "id": "even-growth",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f307e98e88f6d48df37c344304d0f77e5a353d7",
+  "reading": {
+    "en": {
+      "contribution": "Determine the coefficient assertion for strict growth of the even coefficients of the all-negative ordinary tripod series in every degree.",
+      "credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+      "motivation": "The source compares formal power series for tripods after changing signs in their denominators.",
+      "statement": "Writing $a(N)=[q^N]F_{-1,-1,-1}(q)$, one has $a(2N+2)>a(2N)$ for every $N\\ge2$.",
+      "title": "Strict growth of the even coefficients of the all-negative ordinary tripod series"
+    },
+    "zh": {
+      "contribution": "判定该级数在全部指定次数上的系数性质。",
+      "credit": "本命题由 George E. Andrews 与 Mohamed El Bachraoui 提出。",
+      "motivation": "原文比较改变分母符号后的三叉分拆形式级数。",
+      "statement": "记 $a(N)=[q^N]F_{-1,-1,-1}(q)$。对每个 $N\\ge2$，有 $a(2N+2)>a(2N)$。",
+      "title": "普通全负号三叉分拆级数偶次系数的严格增长"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A06-TripodEvenGrowth",
+  "review_scope": {
+    "boundary_cases": "The first comparison is between degrees four and six. This is a strict inequality independent of merely proving the sign.",
+    "correspondence": {
+      "conclusion": "Writing $a(N)=[q^N]F_{-1,-1,-1}(q)$, one has $a(2N+2)>a(2N)$ for every $N\\ge2$.",
+      "correspondence": "The first comparison is between degrees four and six. This is a strict inequality independent of merely proving the sign.",
+      "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+      "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+      "reviewer": "site-review-nTuPX4Rxf5g5LtzmjFAO8KKMQyddMACDCZmW4_IHnx8",
+      "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+      "source_statement": "Writing $a(N)=[q^N]F_{-1,-1,-1}(q)$, one has $a(2N+2)>a(2N)$ for every $N\\ge2$."
+    },
+    "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+    "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+    "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+    "preparer": "site-publication-9f307e98e88f6d48df37c344304d0f77e5a353d7",
+    "reviewer": "site-review-nTuPX4Rxf5g5LtzmjFAO8KKMQyddMACDCZmW4_IHnx8",
+    "source_sha256": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505",
+    "target_digest": "f44f47df0a4a40b53923662be6edd68855cb6e03511a3756aeec01273c88db28"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 9, Conjecture 3.3, even growth",
+    "path": "README.md",
+    "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+    "revision": "9f307e98e88f6d48df37c344304d0f77e5a353d7",
+    "sha256": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505"
+  },
+  "source_digest": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505",
+  "sources": {
+    "README.md": {
+      "sha256": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- In degree t the inverse of 1 - sign * X^step contributes sign^(t/step)\nexactly when step divides t. All steps used below are positive. -/\nnoncomputable def tripodGeometric (sign : ℤ) (step : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if step ∣ t then sign ^ (t / step) else 0\n\n/-- Truncate the formal series past the requested degree. base is the\nside-factor spacing; leftWeight and rightWeight govern the leading monomial. -/\nnoncomputable def tripodTrunc (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : PowerSeries ℤ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * m + rightWeight * n) *\n    (∏ j ∈ Finset.range m, tripodGeometric a (base * (j + 1))) *\n    (∏ j ∈ Finset.range n, tripodGeometric b (base * (j + 1))) *\n    (∏ j ∈ Finset.range (degree + 1), tripodGeometric c (base * (m + n + j) + 1))\n\nnoncomputable def tripodCoeff (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree (tripodTrunc base leftWeight rightWeight a b c degree)\n\nnoncomputable def tripodWeightedCoeff (base leftWeight rightWeight productStep : ℕ)\n    (a b c : ℤ) (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree\n    ((∏ j ∈ Finset.range (degree + 1),\n      (1 - (PowerSeries.X : PowerSeries ℤ) ^ (productStep * (j + 1)))) *\n      tripodTrunc base leftWeight rightWeight a b c degree)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    tripodCoeff 1 1 1 (-1) (-1) (-1) (2 * n) <\n      tripodCoeff 1 1 1 (-1) (-1) (-1) (2 * n + 2)\n",
+    "state": "preparing",
+    "target_digest": "f44f47df0a4a40b53923662be6edd68855cb6e03511a3756aeec01273c88db28"
+  },
+  "target_id": "proposition"
+}

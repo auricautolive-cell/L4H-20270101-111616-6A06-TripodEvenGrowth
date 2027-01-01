@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first comparison is one at degree four versus three at degree six. Degree two versus degree four would fail strictness.",
+      "clause": "even-growth",
+      "conclusion": "Each successive even coefficient is strictly larger than its predecessor.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "Finite truncation leaves the compared coefficients unchanged. Weighted rows use the displayed product with the specified spacing.",
+      "hypotheses": "The coefficient is taken from the stated sign specialization of the source series, with the degree bounds in the exact conjecture.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Consecutive even degrees starting with degree four in the ordinary all-negative series.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The finite checks leave the conjecture's unbounded domain intact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8224def27e0d285e909496f354ae9340594c579cf7c6a7a5daa02ba1149d4205",
+  "repository": "lean4human/L4H-20270101-111616-6A06-TripodEvenGrowth",
+  "reviewer_operation": "site-review-nTuPX4Rxf5g5LtzmjFAO8KKMQyddMACDCZmW4_IHnx8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns consecutive even degrees starting with degree four in the ordinary all-negative series. Each successive even coefficient is strictly larger than its predecessor. The first comparison is one at degree four versus three at degree six. Degree two versus degree four would fail strictness. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505",
+  "target_id": "proposition"
+}
