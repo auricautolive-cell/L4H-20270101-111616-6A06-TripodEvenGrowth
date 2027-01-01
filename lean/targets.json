@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A06-TripodEvenGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f44f47df0a4a40b53923662be6edd68855cb6e03511a3756aeec01273c88db28",
+      "source": {
+        "revision": "9f307e98e88f6d48df37c344304d0f77e5a353d7",
+        "path": "README.md",
+        "sha256": "772d08f810f1ceadbcc629977b606e9a503f2a93d74600033c59faa4db7b9505",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 9, Conjecture 3.3, even growth",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
+      },
+      "reading": {
+        "en": {
+          "statement": "Writing $a(N)=[q^N]F_{-1,-1,-1}(q)$, one has $a(2N+2)>a(2N)$ for every $N\\ge2$.",
+          "title": "Strict growth of the even coefficients of the all-negative ordinary tripod series",
+          "value": "Determine the coefficient assertion for strict growth of the even coefficients of the all-negative ordinary tripod series in every degree."
+        },
+        "zh": {
+          "statement": "记 $a(N)=[q^N]F_{-1,-1,-1}(q)$。对每个 $N\\ge2$，有 $a(2N+2)>a(2N)$。",
+          "title": "普通全负号三叉分拆级数偶次系数的严格增长",
+          "value": "判定该级数在全部指定次数上的系数性质。"
+        }
+      }
+    }
+  }
 }
